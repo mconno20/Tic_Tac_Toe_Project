@@ -21,7 +21,7 @@ void board3x3()
     printf("     |     |     \n\n");
 }
 
-//4x4 board function
+//4x4 board function, array of strings is used to store the values of the board
 void board4x4() 
 {
     printf("\n\n4x4 Tic Tac Toe\n\n\n");
