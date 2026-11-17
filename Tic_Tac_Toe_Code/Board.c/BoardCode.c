@@ -112,6 +112,7 @@ int main() {
                 continue; // skip the rest of the loop and ask for input again
             }
 
+
         }while(i == 0);
 
     }
@@ -136,7 +137,7 @@ int main() {
                 continue; // skip the rest of the loop and ask for input again
             }
 
-            
+
         }while(i == 0);
         
 
