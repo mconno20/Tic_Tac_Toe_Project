@@ -58,9 +58,33 @@ int BoardSelection() {
             return 2;
         } 
         else {
-            printf("Invalid choice. Please select 1 or 2.\n");
+            printf("\nInvalid choice. Please select 1 or 2.\n");
         }
     }
+}
+
+int invalidEntry3x3(int number, int count) {
+    if(number < 1 || number > 9) {
+        printf("\nInvalid box number. Please enter a number between 1 and 9.\n");
+        return -1;
+    }
+    if(count > 1) {
+        printf("\nInvalid input. Please enter a valid box number.\n");
+        return -1;
+    }
+    return 0;
+}
+
+int invalidEntry4x4(int number, int count) {
+    if(number < 1 || number > 16) {
+        printf("\nInvalid box number. Please enter a number between 1 and 16.\n");
+        return -1;
+    }
+    if(count > 2) {
+        printf("\nInvalid input. Please enter a valid box number.\n");
+        return -1;
+    }
+    return 0;
 }
 
 int main() {
@@ -68,6 +92,7 @@ int main() {
 
     if(x == 1){
         int player = 1, i = 0; 
+        char x = 'X', o = 'O';
 
         do{
             board3x3();
@@ -82,22 +107,14 @@ int main() {
             printf("Number of characters entered: %d\n", count);
             printf("You entered box: %d", number);
             //end of box loop
-
-            if(number < 1 || number > 9) {
-                printf("Invalid box number. Please enter a number between 1 and 9.\n");
+            
+            if(invalidEntry3x3(number, count) == -1) {
                 continue; // skip the rest of the loop and ask for input again
             }
-            if(count > 1) {
-                printf("Invalid input. Please enter a valid box number.\n");
-                continue; // skip the rest of the loop and ask for input again
-            }
-
 
         }while(i == 0);
-        
-        
-    }
 
+    }
     else if(x == 2){
         int player = 1, i = 0;
 
@@ -115,20 +132,16 @@ int main() {
             printf("You entered box: %d", number);
             //end of box loop
             
-            if(number < 1 || number > 16) {
-                printf("Invalid box number. Please enter a number between 1 and 16.\n");
-                continue; // skip the rest of the loop and ask for input again
-            }
-            if(count > 2) {
-                printf("Invalid input. Please enter a valid box number.\n");
+            if(invalidEntry4x4(number, count) == -1) {
                 continue; // skip the rest of the loop and ask for input again
             }
 
-
+            
         }while(i == 0);
         
 
     }
+
 
 
 
