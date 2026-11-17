@@ -75,6 +75,31 @@ int invalidEntry3x3(int number, int count) {
     return 0;
 }
 
+int winCheck() {
+    if (three[0] == three[1] && three[1] == three[2])
+        return 1;
+    else if (three[3] == three[4] && three[4] == three[5])
+        return 1;
+    else if (three[6] == three[7] && three[7] == three[8])
+        return 1;
+    else if (three[0] == three[3] && three[3] == three[6])
+        return 1;
+    else if (three[1] == three[4] && three[4] == three[7])
+        return 1;
+    else if (three[2] == three[5] && three[5] == three[8])
+        return 1;
+    else if (three[0] == three[4] && three[4] == three[8])
+        return 1;
+    else if (three[2] == three[4] && three[4] == three[6])
+        return 1;
+    else if (three[0] != '1' && three[1] != '2' && three[2] != '3'
+             && three[3] != '4' && three[4] != '5' && three[5] != '6'
+             && three[6] != '7' && three[7] != '8' && three[8] != '9')
+        return 0;
+    else
+        return -1;
+}
+
 int invalidEntry4x4(int number, int count) {
     if(number < 1 || number > 16) {
         printf("\nInvalid box number. Please enter a number between 1 and 16.\n");
@@ -138,10 +163,8 @@ int main() {
                 printf("\n\nInvalid move Bozo, Select a proper square");
                 continue;
             }
+            i = winCheck();
 
-
-
-            
             if(player == 1){
                 player = 2;
             }
@@ -149,10 +172,30 @@ int main() {
                 player = 1;
             }
             printf("\nplayer = %d", player);
-
-
             
-        }while(i == 0);
+            //is game a draw?
+            if(i == 0){
+                printf("\nGame is a draw");
+                break;
+            }
+
+            //does X win?
+            else if(i == 1 && player == 1){
+                board3x3();
+                printf("\n\nX wins!");
+                break;
+            }
+
+            //does O win?
+            else if(i == 1 && player == 2){
+                board3x3();
+                printf("\n\nO wins!");
+                break;
+            }
+
+            printf("\n I is %d", i);
+    
+        }while(i == -1);
 
     }
     else if(x == 2){
@@ -177,8 +220,9 @@ int main() {
             }
 
 
-        }while(i == 0);
+        }while(i == -1);
         
+    
 
     }
 
