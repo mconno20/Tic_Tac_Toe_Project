@@ -19,7 +19,7 @@ typedef enum
 //   human    - the human's symbol, e.g. 'X'.
 //   level    - DIFFICULTY_EASY, DIFFICULTY_MEDIUM or DIFFICULTY_TOUGH.
 // Returns the index of the chosen square (0 to size*size - 1; square on screen = index + 1),
-// or -1 if there is no empty square or an input is invalid.
+// or -1 if there is no empty square, someone has already won, or an input is invalid.
 int computer_move(const char cells[], int size, char computer, char human, Difficulty level);
 
 #endif 

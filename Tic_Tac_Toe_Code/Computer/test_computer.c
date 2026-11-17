@@ -99,13 +99,152 @@ static void test_no_move(void)
           "NULL board returns -1");
 }
 
+// Test 4: no move once someone has already won (checks every kind of line).
+static void test_game_already_won(void)
+{
+    // 3x3 boards. Index layout:  0 1 2 / 3 4 5 / 6 7 8
+    char row3[9]  = {'1', 'O', '3',
+                     'X', 'X', 'X',   // X fills the middle row
+                     'O', '8', '9'};
+    char col3[9]  = {'O', 'X', '3',
+                     '4', 'X', 'O',
+                     '7', 'X', '9'};  // X fills the middle column
+    char diag3[9] = {'X', 'O', '3',
+                     '4', 'X', 'O',
+                     '7', '8', 'X'};  // X: top-left to bottom-right
+    char anti3[9] = {'X', 'X', 'O',
+                     '4', 'O', 'X',
+                     'O', '8', '9'};  // O: top-right to bottom-left
+
+    // 4x4 boards. '-' is an empty square. Index layout: 0-3 / 4-7 / 8-11 / 12-15
+    char row4[16]  = {'-', 'O', '-', '-',
+                      'O', '-', '-', '-',
+                      '-', '-', 'O', '-',
+                      'X', 'X', 'X', 'X'};  // X fills the bottom row
+    char col4[16]  = {'X', '-', '-', 'O',
+                      '-', 'X', '-', 'O',
+                      '-', '-', 'X', 'O',
+                      '-', '-', '-', 'O'};  // O fills the right column
+    char diag4[16] = {'X', 'O', '-', '-',
+                      '-', 'X', 'O', '-',
+                      '-', '-', 'X', 'O',
+                      '-', '-', '-', 'X'};  // X: top-left to bottom-right
+    char anti4[16] = {'O', '-', '-', 'X',
+                      '-', 'O', 'X', '-',
+                      '-', 'X', 'O', '-',
+                      'X', '-', '-', '-'};  // X: top-right to bottom-left
+    char three4[16] = {'X', 'X', 'X', '-',
+                       'O', 'O', '-', '-',
+                       '-', '-', '-', '-',
+                       '-', '-', '-', '-'}; // only 3 in a row: NOT a win on 4x4
+
+    printf("\nTest 4: Game already won\n");
+
+    check(computer_move(row3, 3, 'O', 'X', DIFFICULTY_EASY) == -1, "3x3: X has a row, returns -1");
+    check(computer_move(col3, 3, 'O', 'X', DIFFICULTY_EASY) == -1, "3x3: X has a column, returns -1");
+    check(computer_move(diag3, 3, 'O', 'X', DIFFICULTY_EASY) == -1, "3x3: X has a diagonal, returns -1");
+    check(computer_move(anti3, 3, 'O', 'X', DIFFICULTY_EASY) == -1, "3x3: O (computer) has the other diagonal, returns -1");
+
+    check(computer_move(row4, 4, 'O', 'X', DIFFICULTY_EASY) == -1, "4x4: X has a row, returns -1");
+    check(computer_move(col4, 4, 'O', 'X', DIFFICULTY_EASY) == -1, "4x4: O (computer) has a column, returns -1");
+    check(computer_move(diag4, 4, 'O', 'X', DIFFICULTY_EASY) == -1, "4x4: X has a diagonal, returns -1");
+    check(computer_move(anti4, 4, 'O', 'X', DIFFICULTY_EASY) == -1, "4x4: X has the other diagonal, returns -1");
+    check(computer_move(three4, 4, 'O', 'X', DIFFICULTY_EASY) != -1, "4x4: 3 in a row is not a win, still returns a move");
+}
+
+// Calls Medium 100 times and returns 1 if it picks square 'expected' every time.
+// Medium can use rand(), so one lucky call would not prove anything.
+static int medium_always_picks(const char cells[], int size, int expected)
+{
+    int i;
+
+    for (i = 0; i < 100; i++)
+    {
+        if (computer_move(cells, size, 'O', 'X', DIFFICULTY_MEDIUM) != expected)
+            return 0;
+    }
+    return 1;
+}
+
+// Test 5: Medium on 3x3. The computer is O, the human is X.
+static void test_medium_3x3(void)
+{
+    // Index layout:  0 1 2 / 3 4 5 / 6 7 8
+    char block_row[9]  = {'X', 'X', '3',
+                          '4', 'O', '6',
+                          '7', '8', '9'};   // X X _ : O must block square 2
+    char block_col[9]  = {'X', '2', '3',
+                          'X', 'O', '6',
+                          '7', '8', '9'};   // X down the left: O must block square 6
+    char block_diag[9] = {'O', '2', 'X',
+                          '4', 'X', '6',
+                          '7', '8', '9'};   // X on the other diagonal: O must block square 6
+    char win_first[9]  = {'O', 'O', '3',
+                          'X', 'X', '6',
+                          '7', '8', 'X'};   // O can win at 2, X threatens 5: winning comes first
+    char quiet[9]      = {'X', '2', '3',
+                          '4', '5', '6',
+                          '7', '8', '9'};   // no threats: any empty square will do
+    int seen[9] = {0};
+    int i, move, all_empty = 1, different = 0;
+
+    printf("\nTest 5: Medium, 3x3\n");
+
+    check(medium_always_picks(block_row, 3, 2), "blocks X's row (square 3 on screen)");
+    check(medium_always_picks(block_col, 3, 6), "blocks X's column (square 7 on screen)");
+    check(medium_always_picks(block_diag, 3, 6), "blocks X's diagonal (square 7 on screen)");
+    check(medium_always_picks(win_first, 3, 2), "takes its own win instead of blocking");
+
+    // With nothing to win or block, Medium should play like Easy.
+    for (i = 0; i < 1000; i++)
+    {
+        move = computer_move(quiet, 3, 'O', 'X', DIFFICULTY_MEDIUM);
+        if (move < 0 || move > 8 || quiet[move] == 'X' || quiet[move] == 'O')
+            all_empty = 0;
+        else
+            seen[move] = 1;
+    }
+    for (i = 0; i < 9; i++)
+        different += seen[i];
+
+    check(all_empty, "no threats: 1000 moves, every one on an empty square");
+    check(different > 1, "no threats: picks different squares (random, like Easy)");
+}
+
+// Test 6: Medium on 4x4. A threat here means 3 in a line with the 4th square empty.
+static void test_medium_4x4(void)
+{
+    // '-' is an empty square. Index layout: 0-3 / 4-7 / 8-11 / 12-15
+    char block_row[16] = {'O', '-', '-', '-',
+                          '-', 'O', '-', '-',
+                          '-', '-', '-', '-',
+                          'X', 'X', 'X', '-'};  // X X X _ : O must block square 15
+    char block_col[16] = {'O', '-', '-', 'X',
+                          '-', 'O', '-', 'X',
+                          '-', '-', '-', 'X',
+                          '-', '-', '-', '-'};  // X down the right: O must block square 15
+    char win_first[16] = {'-', '-', 'X', '-',
+                          'O', 'O', 'O', '-',
+                          '-', '-', '-', '-',
+                          'X', 'X', 'X', '-'};  // O can win at 7, X threatens 15: winning comes first
+
+    printf("\nTest 6: Medium, 4x4\n");
+
+    check(medium_always_picks(block_row, 4, 15), "blocks X's row (square 16 on screen)");
+    check(medium_always_picks(block_col, 4, 15), "blocks X's column (square 16 on screen)");
+    check(medium_always_picks(win_first, 4, 7), "takes its own win instead of blocking");
+}
+
 int main(void)
 {
-    printf("Computer Opponent tests - Week 1\n");
+    printf("Computer Opponent tests - Week 2\n");
 
     test_easy_3x3();
     test_easy_4x4();
     test_no_move();
+    test_game_already_won();
+    test_medium_3x3();
+    test_medium_4x4();
 
     printf("\n%d passed, %d failed\n", passed, failed);
     return failed == 0 ? 0 : 1;
