@@ -41,8 +41,8 @@ void board4x4()
 }
 
 //board selection function
-int x = 0;
-void BoardSelection() {
+int BoardSelection() {
+    int x = 0;
     int choice;
     while(choice != 1 && choice != 2) {
         printf("Select board size:\n");
@@ -52,12 +52,10 @@ void BoardSelection() {
         scanf("%d", &choice);
         getchar(); // consume the newline character left in the input buffer
         if(choice == 1) {
-            board3x3();
-            x = 1;
+            return 1;
         } 
         else if(choice == 2) {
-            board4x4();
-            x = 2;
+            return 2;
         } 
         else {
             printf("Invalid choice. Please select 1 or 2.\n");
@@ -66,17 +64,79 @@ void BoardSelection() {
 }
 
 int main() {
-    BoardSelection();
-    printf("You selected a %dx%d board.\n", x+2, x+2);
-    
-    printf("select a box to place your mark: ");
-    
-    int ch;
-    int count = 0;
-    while((ch = getchar()) != '\n'){
-        count++;
+    int x = BoardSelection();
+
+    if(x == 1){
+        int player = 1, i = 0; 
+
+        do{
+            board3x3();
+            //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
+            int ch, number = 0, count = 0;
+            printf("Enter a box: ");
+            while((ch = getchar()) != '\n'){
+                number = number * 10 + (ch - '0');
+                //printf("number: %d\n", number);
+                count++;
+            }
+            printf("Number of characters entered: %d\n", count);
+            printf("You entered box: %d", number);
+            //end of box loop
+
+            if(number < 1 || number > 9) {
+                printf("Invalid box number. Please enter a number between 1 and 9.\n");
+                continue; // skip the rest of the loop and ask for input again
+            }
+            if(count > 1) {
+                printf("Invalid input. Please enter a valid box number.\n");
+                continue; // skip the rest of the loop and ask for input again
+            }
+
+
+        }while(i == 0);
+        
+        
     }
-    printf("Number of characters entered: %d\n", count);
+
+    else if(x == 2){
+        int player = 1, i = 0;
+
+        do{
+            board4x4();
+            //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
+            int ch, number = 0, count = 0;
+            printf("Enter a box: ");
+            while((ch = getchar()) != '\n'){
+                number = number * 10 + (ch - '0');
+                //printf("number: %d\n", number);
+                count++;
+            }
+            printf("Number of characters entered: %d\n", count);
+            printf("You entered box: %d", number);
+            //end of box loop
+            
+            if(number < 1 || number > 16) {
+                printf("Invalid box number. Please enter a number between 1 and 16.\n");
+                continue; // skip the rest of the loop and ask for input again
+            }
+            if(count > 2) {
+                printf("Invalid input. Please enter a valid box number.\n");
+                continue; // skip the rest of the loop and ask for input again
+            }
+
+
+        }while(i == 0);
+        
+
+    }
+
+
+
+
+
+
+
+    
 }
 
 
