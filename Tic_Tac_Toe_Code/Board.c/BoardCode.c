@@ -92,13 +92,13 @@ int main() {
 
     if(x == 1){
         int player = 1, i = 0; 
-        char x = 'X', o = 'O';
+        char m;
 
         do{
             board3x3();
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
             int ch, number = 0, count = 0;
-            printf("Enter a box: ");
+            printf("player %d Enter a box: ", player);
             while((ch = getchar()) != '\n'){
                 number = number * 10 + (ch - '0');
                 //printf("number: %d\n", number);
@@ -108,11 +108,50 @@ int main() {
             printf("You entered box: %d", number);
             //end of box loop
             
-            if(invalidEntry3x3(number, count) == -1) {
+            if(invalidEntry3x3(number, count) == -1)
                 continue; // skip the rest of the loop and ask for input again
+            
+            //Game play for selecting X and O inputs
+            if(player == 1)
+                m = 'X';
+            if(player == 2)
+                m = 'O';
+            if(three[0] == '1' && number == 1)
+                three[0] = m;
+            else if(three[1] == '2' && number == 2)
+                three[1] = m;
+            else if(three[2] == '3' && number == 3)
+                three[2] = m;
+            else if(three[3] == '4' && number == 4)
+                three[3] = m;
+            else if(three[4] == '5' && number == 5)
+                three[4] = m;
+            else if(three[5] == '6' && number == 6)
+                three[5] = m;
+            else if(three[6] == '7' && number == 7)
+                three[6] = m;
+            else if(three[7] == '8' && number == 8)
+                three[7] = m;
+            else if(three[8] == '9' && number == 9)
+                three[8] = m;
+            else{
+                printf("\n\nInvalid move Bozo, Select a proper square");
+                continue;
             }
 
 
+
+            
+            if(player == 1){
+                player = 2;
+            }
+            else if(player == 2){
+                player = 1;
+            }
+            printf("\nplayer = %d", player);
+
+
+            
         }while(i == 0);
 
     }
