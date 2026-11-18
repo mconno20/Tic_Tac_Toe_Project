@@ -114,9 +114,29 @@ int invalidEntry4x4(int number, int count) {
 }
 
 int winCheck4x4(){
-    if(four[12] == four[13] && four[13] == four[14] && four[14] == four[15]){
-        printf("WINNERR");
-    }
+    if(four[0][0] == four[1][0] && four[1][0] == four[2][0] && four[2][0] == four[3][0])
+        return 1;
+    else if(four[4][0] == four[5][0] && four[5][0] == four[6][0] && four[6][0] == four[7][0])
+        return 1;
+    else if(four[8][0] == four[9][0] && four[9][0] == four[10][0] && four[10][0] == four[11][0])
+        return 1;
+    else if(four[12][0] == four[13][0] && four[13][0] == four[14][0] && four[14][0] == four[15][0])
+        return 1;
+    else if(four[0][0] == four[4][0] && four[4][0] == four[8][0] && four[8][0] == four[12][0])
+        return 1;
+    else if(four[1][0] == four[5][0] && four[5][0] == four[9][0] && four[9][0] == four[13][0])
+        return 1;
+    else if(four[2][0] == four[6][0] && four[6][0] == four[10][0] && four[10][0] == four[14][0])
+        return 1;
+    else if(four[3][0] == four[7][0] && four[7][0] == four[11][0] && four[11][0] == four[15][0])
+        return 1;
+    else if(four[0][0] == four[5][0] && four[5][0] == four[10][0] && four[10][0] == four[15][0])
+        return 1;
+    else if(four[3][0] == four[6][0] && four[6][0] == four[9][0] && four[9][0] == four[12][0])
+        return 1;
+    else
+        return -1;
+    
 }
 
 int main() {
@@ -278,34 +298,58 @@ int main() {
             else if(number == 9 && (four[8][0] == '9')){
                 four[8][0] = m;
             }
-            else if(number == 10 && (four[9][0] == '1')){
+            else if(number == 10 && (four[9][0] == '1' && four[9][1] == '0')){
                 four[9][0] = m;
                 four[9][1] = ' ';
             }
-            else if(number == 11 && (four[10][0] == '1')){
+            else if(number == 11 && (four[10][0] == '1' && four[10][1] == '1')){
                 four[10][0] = m;
                 four[10][1] = ' ';
             }
-            else if(number == 12 && (four[11][0] == '1')){
+            else if(number == 12 && (four[11][0] == '1' && four[11][1] == '2')){
                 four[11][0] = m;
                 four[11][1] = ' ';
             }
-            else if(number == 13 && (four[12][0] == '1')){
+            else if(number == 13 && (four[12][0] == '1' && four[12][1] == '3')){
                 four[12][0] = m;
                 four[12][1] = ' ';
             }
-            else if(number == 14 && (four[13][0] == '1')){
+            else if(number == 14 && (four[13][0] == '1' && four[13][1] == '4')){
                 four[13][0] = m;
                 four[13][1] = ' ';
             }
-            else if(number == 15 && (four[14][0] == '1')){
+            else if(number == 15 && (four[14][0] == '1' && four[14][1] == '5')){
                 four[14][0] = m;
                 four[14][1] = ' ';
             }
-            else if(number == 16 && (four[15][0] == '1')){
+            else if(number == 16 && (four[15][0] == '1' && four[15][1] == '6')){
                 four[15][0] = m;
                 four[15][1] = ' ';
             }
+            else{
+                printf("\n\nBox already in use");
+                continue;
+            }
+            //End of Symbol placement for 4x4
+
+            i = winCheck4x4();
+
+            printf("\n\nI IS %d", i);
+
+            if(i == 1){
+                board4x4();
+                printf("\n\%c Wins!!", m);
+                break;
+            }
+
+            //player change
+            if(player == 1){
+                player = 2;
+            }
+            else if(player == 2){
+                player = 1;
+            }
+            printf("\nplayer = %d", player);
 
         }while(i == -1);
         
