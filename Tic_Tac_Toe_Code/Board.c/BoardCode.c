@@ -120,7 +120,7 @@ int winCheck4x4(){
         return 1;
     else if(four[8][0] == four[9][0] && four[9][0] == four[10][0] && four[10][0] == four[11][0])
         return 1;
-    else if(four[12][0] == four[13][0] && four[13][0] == four[14][0] && four[14][0] == four[15][0])
+    else if(four[12][0] == four[13][0] && four[13][0] == four[14][0] && four[14][0] == four[15][0] && four[12][1] == four[13][1] && four[13][1] == four[14][1] && four[14][1] == four[15][1])
         return 1;
     else if(four[0][0] == four[4][0] && four[4][0] == four[8][0] && four[8][0] == four[12][0])
         return 1;
@@ -134,16 +134,19 @@ int winCheck4x4(){
         return 1;
     else if(four[3][0] == four[6][0] && four[6][0] == four[9][0] && four[9][0] == four[12][0])
         return 1;
+    else if(four[0][0] != '1' && four[1][0] != '2' && four[2][0] != '3' && four[3][0] != '4' && four[4][0] != '5'
+            && four[5][0] != '6' && four[6][0] != '7' && four[7][0] != '8' && four[8][0] != '9' && four[9][0] != '1'
+            && four[10][0] != '1' && four[11][0] != '1' && four[12][0] != '1' && four[13][0] != '1' && four[14][0] != '1'
+            && four[15][0] != '1'){
+        return 0;    
+        }
     else
         return -1;
     
 }
 
-int main() {
-    int x = BoardSelection();
-
-    if(x == 1){
-        int player = 1, i = -1; 
+void game3x3(){
+    int player = 1, i = -1; 
         char m;
 
         do{
@@ -153,10 +156,10 @@ int main() {
             printf("player %d enter a box: ", player);
             while((ch = getchar()) != '\n'){
                 number = number * 10 + (ch - '0');
-                printf("number: %d\n", number);
+                //printf("number: %d\n", number);
                 count++;
             }
-            printf("Number of characters entered: %d\n", count);
+            //printf("Number of characters entered: %d\n", count);
             printf("You entered box: %d", number);
             //end of box loop
             
@@ -209,17 +212,10 @@ int main() {
                 break;
             }
 
-            //does X win?
-            else if(i == 1 && player == 1){
+            //who wins?
+            else if(i == 1){
                 board3x3();
-                printf("\n\nX wins!");
-                break;
-            }
-
-            //does O win?
-            else if(i == 1 && player == 2){
-                board3x3();
-                printf("\n\nO wins!");
+                printf("\n\n%c wins!", m);
                 break;
             }
 
@@ -230,13 +226,13 @@ int main() {
             else if(player == 2){
                 player = 1;
             }
-            printf("\nplayer = %d", player);
     
         }while(i == -1);
 
-    }
-    else if(x == 2){
-        int player = 1, i = -1;
+}
+
+void game4x4(){
+    int player = 1, i = -1;
         char m;
 
         do{
@@ -249,6 +245,9 @@ int main() {
                 //printf("number: %d\n", number);
                 count++;
             }
+            //printf("Number of characters entered: %d\n", count);
+            printf("You entered box: %d", number);
+            //end of box loop
 
             //checking for invalid inputs
             int result = invalidEntry4x4(number, count);
@@ -258,10 +257,6 @@ int main() {
             }
             //end of invalid input checker
 
-            printf("Number of characters entered: %d\n", count);
-            printf("You entered box: %d", number);
-            //end of box loop
-            
             //setting player 1 or player 2 symbols
             if(player == 1)
                 m = 'X';
@@ -269,7 +264,6 @@ int main() {
                 m = 'O';
 
 
-            
             //processing player selection 4x4, this will be quite long
             if(number == 1 && (four[0][0] == '1')){
                 four[0][0] = m;
@@ -332,15 +326,17 @@ int main() {
             }
             //End of Symbol placement for 4x4
 
+            //check for wins or draws
             i = winCheck4x4();
-
-            printf("\n\nI IS %d", i);
 
             if(i == 1){
                 board4x4();
                 printf("\n\%c Wins!!", m);
                 break;
             }
+
+            else if(i == 0)
+                printf("\n\nGame is a draw.");
 
             //player change
             if(player == 1){
@@ -349,12 +345,19 @@ int main() {
             else if(player == 2){
                 player = 1;
             }
-            printf("\nplayer = %d", player);
 
         }while(i == -1);
-        
-    }
+}
 
+int main() {
+    int x = BoardSelection();
+
+    if(x == 1){
+        game3x3();
+    }
+    else if(x == 2){
+        game4x4();
+    }
 }
 
 
