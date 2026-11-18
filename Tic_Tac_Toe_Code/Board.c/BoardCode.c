@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 //create a 3x3 and 4x4 board array for tic tac toe
 char three[9] = {'1', '2', '3', '4', '5', '6', '7', '8', '9'};
 char four[16][3] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"};
@@ -33,7 +34,7 @@ void board4x4()
     printf("  %s  |  %s  |  %s  |  %s\n", four[4], four[5], four[6], four[7]);
     printf("_____|_____|_____|_____\n");
     printf("     |     |     |     \n");
-    printf("  %s  |  %s | %s  |  %s\n", four[8], four[9], four[10], four[11]);
+    printf("  %s  |  %s |  %s |  %s\n", four[8], four[9], four[10], four[11]);
     printf("_____|_____|_____|_____\n");
     printf("     |     |     |     \n");
     printf("  %s |  %s |  %s |  %s\n", four[12], four[13], four[14], four[15]);
@@ -68,14 +69,14 @@ int invalidEntry3x3(int number, int count) {
         printf("\nInvalid box number. Please enter a number between 1 and 9.\n");
         return -1;
     }
-    if(count > 1) {
+    else if(count > 1) {
         printf("\nInvalid input. Please enter a valid box number.\n");
         return -1;
     }
     return 0;
 }
 
-int winCheck() {
+int winCheck3x3() {
     if (three[0] == three[1] && three[1] == three[2])
         return 1;
     else if (three[3] == three[4] && three[4] == three[5])
@@ -105,42 +106,56 @@ int invalidEntry4x4(int number, int count) {
         printf("\nInvalid box number. Please enter a number between 1 and 16.\n");
         return -1;
     }
-    if(count > 2) {
+    else if(count > 2) {
         printf("\nInvalid input. Please enter a valid box number.\n");
         return -1;
     }
     return 0;
 }
 
+int winCheck4x4(){
+    if(four[12] == four[13] && four[13] == four[14] && four[14] == four[15]){
+        printf("WINNERR");
+    }
+}
+
 int main() {
     int x = BoardSelection();
 
     if(x == 1){
-        int player = 1, i = 0; 
+        int player = 1, i = -1; 
         char m;
 
         do{
             board3x3();
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
             int ch, number = 0, count = 0;
-            printf("player %d Enter a box: ", player);
+            printf("player %d enter a box: ", player);
             while((ch = getchar()) != '\n'){
                 number = number * 10 + (ch - '0');
-                //printf("number: %d\n", number);
+                printf("number: %d\n", number);
                 count++;
             }
             printf("Number of characters entered: %d\n", count);
             printf("You entered box: %d", number);
             //end of box loop
             
-            if(invalidEntry3x3(number, count) == -1)
+            //checking for invalid inputs
+            int result = invalidEntry3x3(number, count);
+
+            if(result == -1){
                 continue; // skip the rest of the loop and ask for input again
-            
+            }
+            //end of invalid input checker
+                
             //Game play for selecting X and O inputs
             if(player == 1)
                 m = 'X';
             if(player == 2)
                 m = 'O';
+
+
+            //processing player selection 3x3
             if(three[0] == '1' && number == 1)
                 three[0] = m;
             else if(three[1] == '2' && number == 2)
@@ -160,21 +175,16 @@ int main() {
             else if(three[8] == '9' && number == 9)
                 three[8] = m;
             else{
-                printf("\n\nInvalid move Bozo, Select a proper square");
+                printf("\n\nBox already in use");
                 continue;
             }
-            i = winCheck();
 
-            if(player == 1){
-                player = 2;
-            }
-            else if(player == 2){
-                player = 1;
-            }
-            printf("\nplayer = %d", player);
-            
+            //win check function call
+            i = winCheck3x3();
+       
             //is game a draw?
             if(i == 0){
+                board3x3();
                 printf("\nGame is a draw");
                 break;
             }
@@ -193,47 +203,114 @@ int main() {
                 break;
             }
 
-            printf("\n I is %d", i);
+            //player change
+            if(player == 1){
+                player = 2;
+            }
+            else if(player == 2){
+                player = 1;
+            }
+            printf("\nplayer = %d", player);
     
         }while(i == -1);
 
     }
     else if(x == 2){
-        int player = 1, i = 0;
+        int player = 1, i = -1;
+        char m;
 
         do{
             board4x4();
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
             int ch, number = 0, count = 0;
-            printf("Enter a box: ");
+            printf("Player %d enter a box: ", player);
             while((ch = getchar()) != '\n'){
                 number = number * 10 + (ch - '0');
                 //printf("number: %d\n", number);
                 count++;
             }
+
+            //checking for invalid inputs
+            int result = invalidEntry4x4(number, count);
+
+            if(result == -1) {
+                continue; // skip the rest of the loop and ask for input again
+            }
+            //end of invalid input checker
+
             printf("Number of characters entered: %d\n", count);
             printf("You entered box: %d", number);
             //end of box loop
             
-            if(invalidEntry4x4(number, count) == -1) {
-                continue; // skip the rest of the loop and ask for input again
-            }
+            //setting player 1 or player 2 symbols
+            if(player == 1)
+                m = 'X';
+            if(player == 2)
+                m = 'O';
 
+
+            
+            //processing player selection 4x4, this will be quite long
+            if(number == 1 && (four[0][0] == '1')){
+                four[0][0] = m;
+            }
+            else if(number == 2 && (four[1][0] == '2')){
+                four[1][0] = m;
+            }
+            else if(number == 3 && (four[2][0] == '3')){
+                four[2][0] = m;
+            }
+            else if(number == 4 && (four[3][0] == '4')){
+                four[3][0] = m;
+            }
+            else if(number == 5 && (four[4][0] == '5')){
+                four[4][0] = m;
+            }
+            else if(number == 6 && (four[5][0] == '6')){
+                four[5][0] = m;
+            }
+            else if(number == 7 && (four[6][0] == '7')){
+                four[6][0] = m;
+            }
+            else if(number == 8 && (four[7][0] == '8')){
+                four[7][0] = m;
+            }
+            else if(number == 9 && (four[8][0] == '9')){
+                four[8][0] = m;
+            }
+            else if(number == 10 && (four[9][0] == '1')){
+                four[9][0] = m;
+                four[9][1] = ' ';
+            }
+            else if(number == 11 && (four[10][0] == '1')){
+                four[10][0] = m;
+                four[10][1] = ' ';
+            }
+            else if(number == 12 && (four[11][0] == '1')){
+                four[11][0] = m;
+                four[11][1] = ' ';
+            }
+            else if(number == 13 && (four[12][0] == '1')){
+                four[12][0] = m;
+                four[12][1] = ' ';
+            }
+            else if(number == 14 && (four[13][0] == '1')){
+                four[13][0] = m;
+                four[13][1] = ' ';
+            }
+            else if(number == 15 && (four[14][0] == '1')){
+                four[14][0] = m;
+                four[14][1] = ' ';
+            }
+            else if(number == 16 && (four[15][0] == '1')){
+                four[15][0] = m;
+                four[15][1] = ' ';
+            }
 
         }while(i == -1);
         
-    
-
     }
 
-
-
-
-
-
-
-
-    
 }
 
 
