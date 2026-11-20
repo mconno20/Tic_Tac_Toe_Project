@@ -2,9 +2,8 @@
 //computer.c - Computer Opponent module 
 // Week 1: computer_move() takes the board, the two symbols and the difficulty, and returns a move. 
 // Easy mode (random move) works.
-// Week 2, Day 1: has_won() checks for a winner; no move is made once the game is won.
-// Week 2, Day 2: Medium mode wins if it can, otherwise blocks the human, otherwise moves at random.
-// Tough falls back to Easy until it is written.
+// Medium mode (look one move ahead) works.
+// Tough mode (look ahead to the end of the game using minimax) works.
 
 #include <stdlib.h> 
 #include <time.h>  
@@ -137,7 +136,7 @@ static int easy_move(const char cells[], int size, char computer, char human)
         return -1;
 
     seed_random_once();
-    return empty_list[rand() % empty_count]; /* rand() % n gives 0 to n-1 */
+    return empty_list[rand() % empty_count]; // rand() % n gives 0 to n-1 
 }
 
 // MEDIUM: look one move ahead.
@@ -146,8 +145,7 @@ static int easy_move(const char cells[], int size, char computer, char human)
 //  3. Otherwise, pick a random empty square (same as Easy).
 static int medium_move(const char cells[], int size, char computer, char human)
 {
-    int move;
-
+    int move; 
     move = find_winning_move(cells, size, computer, human, computer); // can I win?
     if (move != -1)
         return move;
@@ -158,11 +156,89 @@ static int medium_move(const char cells[], int size, char computer, char human)
 
     return easy_move(cells, size, computer, human);
 }
+// Scores the board for the computer, assuming both players play perfectly:
+// +1 = computer wins, 0 = draw, -1 = human wins.
+// computer_turn is 1 if the computer moves next, 0 if the human does.
+static int minimax(char board[], int size, char computer, char human, int computer_turn)
+{
+    int i;
+    int score;
+    char saved;
+    int best;
+
+    if (has_won(board, size, computer))
+        return 1; // computer wins
+    if (has_won(board, size, human))
+        return -1; // human wins
+
+    best = computer_turn ? -2 : 2;
+
+    for (i = 0; i < size * size; i++)
+    {
+        if (is_empty(board[i], computer, human))
+        {
+            saved = board[i];
+            board[i] = computer_turn ? computer : human;
+
+            score = minimax(board, size, computer, human, !computer_turn);
+
+            board[i] = saved; // undo the move
+
+            if (computer_turn)
+            {
+                if (score > best)
+                    best = score;
+            }
+            else if (score < best)
+            {
+                best = score;
+            }
+        }
+    }
+
+    return (best == -2 || best == 2) ? 0 : best;
+}
+
+// TOUGH: look ahead to the end of the game using minimax.
+//1. If the computer can win with this move, take that square.
+//2. Otherwise, if the human could win on their next move, block that square.
+//3. Otherwise, use minimax to find the best move.
+static int tough_move(const char cells[], int size, char computer, char human)
+{
+    char board[MAX_SQUARES];
+    char saved;
+    int i;
+    int score;
+    int best_score = -2;
+    int best_move = -1;
+
+    for (i = 0; i < size * size; i++)
+        board[i] = cells[i];
+
+    for (i = 0; i < size * size; i++)
+    {
+        if (is_empty(board[i], computer, human))
+        {
+            saved = board[i];
+            board[i] = computer;
+            score = minimax(board, size, computer, human, 0);
+            board[i] = saved;
+
+            if (score > best_score)
+            {
+                best_score = score;
+                best_move = i;
+            }
+        }
+    }
+
+    return best_move;
+}
 
 int computer_move(const char cells[], int size, char computer, char human,
                   Difficulty level)
 {
-    /* Reject bad arguments. */
+    // Reject bad arguments. 
     if (cells == NULL || computer == human)
         return -1;
     if (size < COMPUTER_MIN_SIZE || size > COMPUTER_MAX_SIZE)
@@ -180,8 +256,8 @@ int computer_move(const char cells[], int size, char computer, char human,
     case DIFFICULTY_MEDIUM:
         return medium_move(cells, size, computer, human);
 
-    case DIFFICULTY_TOUGH:  // TODO Week 2-3: minimax
-        return easy_move(cells, size, computer, human);
+    case DIFFICULTY_TOUGH: 
+        return tough_move(cells, size, computer, human);
 
     default:
         return -1;
