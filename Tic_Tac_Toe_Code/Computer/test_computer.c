@@ -235,6 +235,55 @@ static void test_medium_4x4(void)
     check(medium_always_picks(win_first, 4, 7), "takes its own win instead of blocking");
 }
 
+static int tough_always_picks(const char cells[], int size, int expected)
+{
+    int i;
+
+    for (i = 0; i < 100; i++)
+    {
+        if (computer_move(cells, size, 'O', 'X', DIFFICULTY_TOUGH) != expected)
+            return 0;
+    }
+    return 1;
+
+}
+// Test 7: Tough on 3x3. The computer is O, the human is X.
+static void test_tough_3x3(void)
+{
+    // Index layout:  0 1 2 / 3 4 5 / 6 7 8
+    char block_row[9]  = {'X', 'X', '3',
+                          '4', 'O', '6',
+                          '7', '8', '9'};   // X X _ : O must block square 2
+    char block_col[9]  = {'X', '2', '3',
+                          'X', 'O', '6',
+                          '7', '8', '9'};   // X down the left: O must block square 6
+    char block_diag[9] = {'O', '2', 'X',
+                          '4', 'X', '6',
+                          '7', '8', '9'};   // X on the other diagonal: O must block square 6
+    char win_first[9]  = {'O', 'O', '3',
+                          'X', 'X', '6',
+                          '7', '8', 'X'};   // O can win at 2, X threatens 5: winning comes first
+    char quiet[9]      = {'X', '2', '3',
+                          '4', '5', '6',
+                          '7', '8', '9'};   // X in a corner: only the centre doesn't lose
+    char example[9]    = {'X', 'O', 'X',
+                          'O', 'O', 'X',
+                          '7', 'X', '9'};   // worked example: O must block index 8
+    char fork_trap[9]  = {'X', '2', '3',
+                          '4', 'O', '6',
+                          '7', '8', 'X'};   // X in two corners: a corner loses, an edge draws
+    int move; 
+    printf("\nTest 7: Tough, 3x3\n");
+    check(tough_always_picks(quiet, 3, 4), "X in a corner: takes the centre (square 5), the only move that doesn't lose");
+    check(tough_always_picks(example, 3, 8), "worked example: blocks X's column (square 9 on screen)");
+    move = computer_move(fork_trap, 3, 'O', 'X', DIFFICULTY_TOUGH);
+    check(move == 1 || move == 3 || move == 5 || move == 7, "avoids the fork trap: takes an edge, not a corner");
+    check(tough_always_picks(block_row, 3, 2), "blocks X's row (square 3 on screen)");
+    check(tough_always_picks(block_col, 3, 6), "blocks X's column (square 7 on screen)");
+    check(tough_always_picks(block_diag, 3, 6), "blocks X's diagonal (square 7 on screen)");
+    check(tough_always_picks(win_first, 3, 2), "takes its own win instead of blocking");
+}
+
 int main(void)
 {
     printf("Computer Opponent tests - Week 2\n");
@@ -245,7 +294,7 @@ int main(void)
     test_game_already_won();
     test_medium_3x3();
     test_medium_4x4();
-
+    test_tough_3x3();
     printf("\n%d passed, %d failed\n", passed, failed);
     return failed == 0 ? 0 : 1;
 }
