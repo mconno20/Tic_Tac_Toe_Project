@@ -23,8 +23,8 @@ void display_menu(void)
     printf("=========================\n");
     printf("      TIC TAC TOE\n");
     printf("=========================\n");
-    printf(" 1. Play on 3x3 board\n");
-    printf(" 2. Play on 4x4 board\n");
+    printf(" 1. Player vs Player\n");
+    printf(" 2. Player vs AI\n");
     printf(" 3. Tournament mode\n");
      printf(" 4. Quit\n");
     printf("=========================\n");
@@ -132,4 +132,5 @@ int main(void)
 
 return 0;
 }
+
 
