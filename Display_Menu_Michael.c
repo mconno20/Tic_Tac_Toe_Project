@@ -2,15 +2,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-//place board code here
-void play_board_a(void)
+//place player v player here
+void player_vs_player(void)
 {
-    printf("board 1 goes here\n");
+    printf("PvP goes here\n");
 }
-
-void play_board_b(void)
+//player vs ai goes here 
+void Player_vs_Ai(void)
 {
-    printf("board 2 goes here\n");
+    printf("PvAi goes here\n");
 }
 //tournament mode here
 void play_tournament(void)
@@ -86,11 +86,33 @@ int main(void)
     switch(choice)
     {
     case 1:
-        play_board_a();
-        break;
+        int board_size = read_int_in_range(
+        "\nChoose board size:\n"
+        "1.3x3\n"
+        "2.4x4\n"
+        "Enter choice: ",
+        1, 2);
 
+        if(board_size == 1)
+            play_board_a();
+        else
+            play_board_b();
+        break;
+    }
     case 2:
-        play_board_b();
+        {
+        int board_size = read_int_in_range(
+        "\nChoose board size:\n"
+        "1.3x3\n"
+        "2.4x4\n"
+        "Enter choice: ",
+        1, 2);
+
+        if(board_size == 1)
+            play_board_a();
+        else
+            play_board_b();
+        }
         break;
 
     case 3:
@@ -110,3 +132,4 @@ int main(void)
 
 return 0;
 }
+
