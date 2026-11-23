@@ -1,16 +1,17 @@
 
 //computer.c - Computer Opponent module 
-// Week 1: computer_move() takes the board, the two symbols and the difficulty, and returns a move. 
-// Easy mode (random move) works.
+// Week 2-3, Tic Tac Toe Project 
+// Easy mode (random empty square) works.
 // Medium mode (look one move ahead) works.
 // Tough mode (look ahead to the end of the game using minimax) works.
+// Tough mode on 4x4 boards is limited to a depth of 5 moves, because the number of possible games is too large to search all the way to the end.
 
 #include <stdlib.h> 
 #include <time.h>  
 #include "computer.h"
-
 // Largest board has 4 x 4 = 16 squares. 
 #define MAX_SQUARES (COMPUTER_MAX_SIZE * COMPUTER_MAX_SIZE)
+#define TOUGH_DEPTH_4X4 5 // maximum depth of minimax search for 4x4 boards
 
 //Calls srand() the first time only, so rand() gives different numbers each time the program runs.
 static void seed_random_once(void)
@@ -159,7 +160,8 @@ static int medium_move(const char cells[], int size, char computer, char human)
 // Scores the board for the computer, assuming both players play perfectly:
 // +1 = computer wins, 0 = draw, -1 = human wins.
 // computer_turn is 1 if the computer moves next, 0 if the human does.
-static int minimax(char board[], int size, char computer, char human, int computer_turn)
+// depth is how many more moves it may look ahead; at 0 it stops and scores the board 0.
+static int minimax(char board[], int size, char computer, char human, int computer_turn,int depth)
 {
     int i;
     int score;
@@ -170,7 +172,8 @@ static int minimax(char board[], int size, char computer, char human, int comput
         return 1; // computer wins
     if (has_won(board, size, human))
         return -1; // human wins
-
+    if (depth == 0)
+        return 0; // draw
     best = computer_turn ? -2 : 2;
 
     for (i = 0; i < size * size; i++)
@@ -180,7 +183,7 @@ static int minimax(char board[], int size, char computer, char human, int comput
             saved = board[i];
             board[i] = computer_turn ? computer : human;
 
-            score = minimax(board, size, computer, human, !computer_turn);
+            score = minimax(board, size, computer, human, !computer_turn, depth - 1);
 
             board[i] = saved; // undo the move
 
@@ -209,9 +212,14 @@ static int tough_move(const char cells[], int size, char computer, char human)
     char saved;
     int i;
     int score;
+    int depth;
     int best_score = -2;
     int best_move = -1;
 
+    if (size == 3)
+        depth = 9; // maximum depth for 3x3 boards
+    else if (size == 4)
+        depth = TOUGH_DEPTH_4X4; // maximum depth for 4x4 boards
     for (i = 0; i < size * size; i++)
         board[i] = cells[i];
 
@@ -221,7 +229,7 @@ static int tough_move(const char cells[], int size, char computer, char human)
         {
             saved = board[i];
             board[i] = computer;
-            score = minimax(board, size, computer, human, 0);
+            score = minimax(board, size, computer, human, 0, depth);
             board[i] = saved;
 
             if (score > best_score)

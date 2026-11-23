@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <time.h>
 #include "computer.h"
 
 static int passed = 0;
@@ -391,6 +392,38 @@ static void test_tough_never_loses(void)
     printf("  %d complete games played\n", games_played);
 }
 
+// Test 9: Tough on 4x4. It only looks TOUGH_DEPTH_4X4 moves ahead,
+// so it must still block and win, and answer quickly.
+static void test_tough_4x4(void)
+{
+    // '-' is an empty square. Index layout: 0-3 / 4-7 / 8-11 / 12-15
+    char board[16]     = {'1', '2', '3', '4',
+                          '5', '6', '7', '8',
+                          '9', 'X', 'X', 'X',
+                          '-', '-', '-', '-'};  // X X X in the third row: O must block index 8
+    char win_first[16] = {'-', '-', 'X', '-',
+                          'O', 'O', 'O', '-',
+                          '-', '-', '-', '-',
+                          'X', 'X', 'X', '-'};  // O can win at 7, X threatens 15: winning comes first
+    char empty[16]     = {'-', '-', '-', '-',
+                          '-', '-', '-', '-',
+                          '-', '-', '-', '-',
+                          '-', '-', '-', '-'};  // the computer moves first: the slowest case
+    clock_t start_time;
+    double elapsed_time;
+    int move;
+
+    printf("\nTest 9: Tough, 4x4\n");
+
+    check(computer_move(board, 4, 'O', 'X', DIFFICULTY_TOUGH) == 8, "blocks X's row (square 9 on screen)");
+    check(computer_move(win_first, 4, 'O', 'X', DIFFICULTY_TOUGH) == 7, "takes its own win instead of blocking");
+
+    start_time = clock();                                           // start the stopwatch
+    move = computer_move(empty, 4, 'O', 'X', DIFFICULTY_TOUGH);
+    elapsed_time = (double)(clock() - start_time) / CLOCKS_PER_SEC; // stop it, in seconds
+    printf("  empty board: picked square %d in %.2f seconds\n", move + 1, elapsed_time);
+    check(move >= 0 && move <= 15 && elapsed_time < 2.0, "empty board: answers in under 2 seconds");
+}
 int main(void)
 {
     printf("Computer Opponent tests - Week 2-3\n");
@@ -403,6 +436,7 @@ int main(void)
     test_medium_4x4();
     test_tough_3x3();
     test_tough_never_loses();
+    test_tough_4x4();
     printf("\n%d passed, %d failed\n", passed, failed);
     return failed == 0 ? 0 : 1;
 }
