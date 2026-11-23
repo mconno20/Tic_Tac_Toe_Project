@@ -15,6 +15,7 @@ void Player_vs_Ai(void)
 //tournament mode here
 void play_tournament(void)
 {
+    int read_int_in_range(const char *prompt, int min, int max);
     int rounds;
     printf("\n>>> TOURNAMENT MODE <<<\n");
 
@@ -22,7 +23,7 @@ void play_tournament(void)
     if (rounds == -1)              //back to menu
         return;
 
-    printf("You will play %d rounds...\n", rounds;
+    printf("You will play %d rounds...\n", rounds);
 
     for(int round=1;round<=rounds;round++)
     {
