@@ -83,7 +83,7 @@ int main(void)
         choice = read_int_in_range("Enter your choice (1-4): ", 1, 4);
 
 
-    switch(choice)
+    switch(choice){
     
     case 1:
         Player_vs_Player();
