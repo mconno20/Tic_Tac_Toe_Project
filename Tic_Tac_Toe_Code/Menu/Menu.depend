@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1794853565 source:c:\users\charl\onedrive - south east technological university\programming\programming project\git stuff\tic_tac_toe_project\tic_tac_toe_code\menu\main.c
+	<stdio.h>
+	<stdlib.h>
+

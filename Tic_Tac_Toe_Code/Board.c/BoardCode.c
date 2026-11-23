@@ -9,7 +9,7 @@ char four[16][3] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12
 //3x3 board function
 void board3x3() 
 {
-    printf("\n\n3x3 Tic Tac Toe\n\n\n");
+    printf("\n\n3x3 Tic Tac Toe\n\n");
     printf("Player 1 (X)  -  Player 2 (O)\n\n\n");
     printf("     |     |     \n");
     printf("  %c  |  %c  |  %c\n", three[0], three[1], three[2]);
@@ -25,7 +25,7 @@ void board3x3()
 //4x4 board function, array of strings is used to store the values of the board
 void board4x4() 
 {
-    printf("\n\n4x4 Tic Tac Toe\n\n\n");
+    printf("\n\n4x4 Tic Tac Toe\n\n");
     printf("Player 1 (X)  -  Player 2 (O)\n\n\n");
     printf("     |     |     |     \n");
     printf("  %s  |  %s  |  %s  |  %s   \n", four[0], four[1], four[2], four[3]);
@@ -152,16 +152,17 @@ void game3x3(){
         do{
             board3x3();
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
-            int ch, number = 0, count = 0;
+            char ch;
+            int number = 0, count = 0;
             printf("player %d enter a box: ", player);
             while((ch = getchar()) != '\n'){
-                number = number * 10 + (ch - '0');
-                //printf("number: %d\n", number);
+                number = number * 10 + (ch - '0'); //converts number character to corresponding integer value
                 count++;
             }
-            //printf("Number of characters entered: %d\n", count);
-            printf("You entered box: %d", number);
-            //end of box loop
+
+            if(number > 0 && number <= 9)
+                printf("\nYou entered box: %d", number);
+            //end of box input loop
             
             //checking for invalid inputs
             int result = invalidEntry3x3(number, count);
@@ -215,7 +216,7 @@ void game3x3(){
             //who wins?
             else if(i == 1){
                 board3x3();
-                printf("\n\n%c wins!", m);
+                printf("\n\nPlayer %d wins!!\n", player);
                 break;
             }
 
@@ -238,16 +239,17 @@ void game4x4(){
         do{
             board4x4();
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
-            int ch, number = 0, count = 0;
+            char ch;
+            int number = 0, count = 0;
             printf("Player %d enter a box: ", player);
             while((ch = getchar()) != '\n'){
                 number = number * 10 + (ch - '0');
-                //printf("number: %d\n", number);
                 count++;
             }
-            //printf("Number of characters entered: %d\n", count);
-            printf("You entered box: %d", number);
-            //end of box loop
+            
+            if(number > 0 && number <= 16)
+                printf("\nYou entered box: %d", number);
+            //end of box input loop
 
             //checking for invalid inputs
             int result = invalidEntry4x4(number, count);
@@ -331,7 +333,7 @@ void game4x4(){
 
             if(i == 1){
                 board4x4();
-                printf("\n\%c Wins!!", m);
+                printf("\n\nplayer %d Wins!!\n", player);
                 break;
             }
 
@@ -349,16 +351,6 @@ void game4x4(){
         }while(i == -1);
 }
 
-int main() {
-    int x = BoardSelection();
-
-    if(x == 1){
-        game3x3();
-    }
-    else if(x == 2){
-        game4x4();
-    }
-}
 
 
 
