@@ -284,9 +284,116 @@ static void test_tough_3x3(void)
     check(tough_always_picks(win_first, 3, 2), "takes its own win instead of blocking");
 }
 
+// The 8 winning lines on a 3x3 board: 3 rows, 3 columns, 2 diagonals.
+static const int lines3[8][3] = { 
+                                    {0, 1, 2}, {3, 4, 5}, {6, 7, 8},
+                                    {0, 3, 6}, {1, 4, 7}, {2, 5, 8},
+                                    {0, 4, 8}, {2, 4, 6} 
+                                };
+
+// Returns 1 if the specified player has a whole line on this 3x3 board, else 0.
+static int player_has_won(const char b[], char player)
+{
+    int i, j, count;
+
+    for (i = 0; i < 8; i++)
+    {
+        count = 0;
+        for (j = 0; j < 3; j++)
+        {
+            if (b[lines3[i][j]] == player)
+                count++;
+        }
+        if (count == 3)
+            return 1;
+    }
+    return 0;
+}
+
+ // Returns 1 if game is over (someone has won or no empty squares), else 0.
+static int game_over(const char b[])
+{
+    int i;
+
+    if (player_has_won(b, 'X') || player_has_won(b, 'O'))
+        return 1;
+
+    for (i = 0; i < 9; i++)
+    {
+        if (b[i] != 'X' && b[i] != 'O')
+            return 0; // empty square found
+    }
+    return 1; // no empty squares, game over
+}  
+
+static int games_played = 0;   // how many complete games Test 8 has played
+static int human_wins (char board[]) // Plays every possible game from this board: the human (X) tries every empty square,
+{
+    int i, move,wins = 0;
+    char saved_x;
+    char saved_o;
+    for (i = 0; i < 9; i++)
+    {
+        if (board[i] == 'X' || board[i] == 'O')
+            continue;                      // square already taken: skip it
+
+        // The human tries square i.
+        saved_x = board[i];
+        board[i] = 'X';                    
+
+        if (game_over(board))
+        {
+            games_played++;                // the human's move ended the game
+            if (player_has_won(board, 'X'))                      
+                wins++;
+        }
+        else
+        {
+            // Tough answers.
+            move = computer_move(board, 3, 'O', 'X', DIFFICULTY_TOUGH);
+            saved_o = board[move];
+            board[move] = 'O';             
+
+            if (game_over(board))
+                games_played++;            // Tough's move ended the game
+            else
+                wins += human_wins(board);               
+            board[move] = saved_o;            
+        }
+
+        board[i] = saved_x;                    
+    }
+
+    return wins;
+}
+
+static void test_tough_never_loses(void)
+{
+    char board[9] = {'1', '2', '3',
+                     '4', '5', '6',
+                     '7', '8', '9'};
+    int human_wins_count;
+    char computer_first[9] = {'1', '2', '3',
+                              '4', '5', '6',
+                              '7', '8', '9'};
+    int move;
+    
+    printf("\nTest 8: Tough never loses\n");
+    games_played = 0;
+    human_wins_count = human_wins(board);
+    check(human_wins_count == 0, "Tough never loses to any sequence of moves");
+    printf("  %d complete games played\n", games_played);
+    games_played = 0;
+    move = computer_move(computer_first, 3, 'O', 'X', DIFFICULTY_TOUGH);   
+    computer_first[move] = 'O';                                   
+    human_wins_count = human_wins(computer_first);                          
+    check(human_wins_count == 0, "computer first: Tough never loses");             
+    printf("  %d complete games played\n", games_played);
+}
+
 int main(void)
 {
-    printf("Computer Opponent tests - Week 2\n");
+    printf("Computer Opponent tests - Week 2-3\n");
 
     test_easy_3x3();
     test_easy_4x4();
@@ -295,6 +402,7 @@ int main(void)
     test_medium_3x3();
     test_medium_4x4();
     test_tough_3x3();
+    test_tough_never_loses();
     printf("\n%d passed, %d failed\n", passed, failed);
     return failed == 0 ? 0 : 1;
 }
