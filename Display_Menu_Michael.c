@@ -15,7 +15,28 @@ void Player_vs_Ai(void)
 //tournament mode here
 void play_tournament(void)
 {
-    printf("Tournament mode goes here\n");
+    int rounds;
+    printf("\n>>> TOURNAMENT MODE <<<\n");
+
+    rounds = read_int_in_range("How many rounds? (1-10): ", 1, 10);
+    if (rounds == -1)              //back to menu
+        return;
+
+    printf("You will play %d rounds...\n", rounds;
+
+    for(int round=1;round<=rounds;round++)
+    {
+        int first_player;
+
+        //odd=P1 starts >> even=P2 starts
+        if(round %2==1)
+            first_player=1;
+        else
+            first_player=2;
+
+        printf("\n>>> Round %d of %d <<<\n", round, rounds);
+        printf("Player %d goes first.\n", first_player);
+    }
 }
 
 void display_menu(void)
