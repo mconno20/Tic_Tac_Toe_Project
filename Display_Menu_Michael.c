@@ -84,35 +84,13 @@ int main(void)
 
 
     switch(choice)
-    {
+    
     case 1:
-        int board_size = read_int_in_range(
-        "\nChoose board size:\n"
-        "1.3x3\n"
-        "2.4x4\n"
-        "Enter choice: ",
-        1, 2);
-
-        if(board_size == 1)
-            play_board_a();
-        else
-            play_board_b();
+        Player_vs_Player();
         break;
-    }
+    
     case 2:
-        {
-        int board_size = read_int_in_range(
-        "\nChoose board size:\n"
-        "1.3x3\n"
-        "2.4x4\n"
-        "Enter choice: ",
-        1, 2);
-
-        if(board_size == 1)
-            play_board_a();
-        else
-            play_board_b();
-        }
+        Player_vs_AI();
         break;
 
     case 3:
