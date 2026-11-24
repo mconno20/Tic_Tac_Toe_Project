@@ -351,16 +351,6 @@ void game4x4(){
         }while(i == -1);
 }
 
-int main() {
-    int x = BoardSelection();
-
-    if(x == 1){
-        game3x3();
-    }
-    else if(x == 2){
-        game4x4();
-    }
-}
 
 
 
