@@ -1,16 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Tic_Tac_Toe_Code/Board.c/BoardCodeHeader.h"
+#include "Tic_Tac_Toe_Code/Computer/computer.h"
+ 
+int read_int_in_range(const char *prompt, int min, int max);
 
 //place player v player here
-void player_vs_player(void)
+void Player_vs_Player(void)
 {
-    printf("PvP goes here\n");
+    if (BoardSelectio()==1)
+        game3x3(0, DIFFICULTY_EASY);
+    else
+        game4x4(0, DIFFICULTY_EASY);
 }
 //player vs ai goes here 
-void Player_vs_Ai(void)
+void Player_vs_AI(void)
 {
-    printf("PvAi goes here\n");
+    int level = read_int__in_range("Difficulty (1 easy, 2 medium, 3 tough):", 1, 2, 3);
+    if (level == -1)
+        return;
+    if(boardSelection() == 1)
+        game3x3(1, (difficulty)level);
+    else
+        game4x4(1, (difficulty)level);
 }
 //tournament mode here
 void play_tournament(void)
@@ -103,6 +116,8 @@ int main(void)
     {
         display_menu();
         choice = read_int_in_range("Enter your choice (1-4): ", 1, 4);
+        if(choice == -1) 
+            choice =4;
 
 
     switch(choice){
