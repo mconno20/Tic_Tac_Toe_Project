@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Tic_Tac_Toe_Code/Board.c/BoardCodeHeader.h"
+#include "Tic_Tac_Toe_Code/Computer/computer.h"
+ 
+int read_int_in_range(const char *prompt, int min, int max);
 
 //place player v player here
 void Player_vs_Player(void)
