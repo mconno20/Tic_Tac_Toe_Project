@@ -9,8 +9,9 @@ int invalidEntry3x3(int number, int count);
 int winCheck3x3();
 int invalidEntry4x4(int number, int count);
 int winCheck4x4();
-void game3x3();
-void game4x4();
+void reset_boards();
+void game3x3(int vs_computer, Difficulty level);
+void game4x4(int vs_computer, Difficulty level);
 
 #endif
 
