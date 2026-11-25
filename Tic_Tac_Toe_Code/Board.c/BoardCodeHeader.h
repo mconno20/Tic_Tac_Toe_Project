@@ -1,5 +1,6 @@
 #ifndef BOARDFUNCTIONS_H
 #define BOARDFUNCTIONS_H
+#include "computer.h"
 
 void board3x3(); 
 void board4x4();
@@ -12,3 +13,4 @@ void game3x3();
 void game4x4();
 
 #endif
+
