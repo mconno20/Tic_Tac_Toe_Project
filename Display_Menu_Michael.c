@@ -84,6 +84,14 @@ void play_tournament(void)
 
     for(int round=1;round<=rounds;round++)
      {
+       int first_player;
+
+        //odd=P1 starts >> even=P2 starts
+        if(round %2==1)
+            first_player=1;
+        else
+            first_player=2;
+
       printf("\n>>> Round %d of %d <<<\n", round, rounds);
       printf("Player %d goes first.\n", first_player);
      
@@ -92,17 +100,7 @@ void play_tournament(void)
       else
        game4x4(0,DIFFICULTY_EASY);
      }
-    {
-        int first_player;
-
-        //odd=P1 starts >> even=P2 starts
-        if(round %2==1)
-            first_player=1;
-        else
-            first_player=2;
-
-        
-    }
+    
 }
 
 void display_menu(void)
