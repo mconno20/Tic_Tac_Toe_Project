@@ -84,6 +84,9 @@ void play_tournament(void)
 
     for(int round=1;round<=rounds;round++)
      {
+      printf("\n>>> Round %d of %d <<<\n", round, rounds);
+      printf("Player %d goes first.\n", first_player);
+     
       if (board ==1)
        game3x3(0,DIFFICULTY_EASY);
       else
@@ -98,8 +101,7 @@ void play_tournament(void)
         else
             first_player=2;
 
-        printf("\n>>> Round %d of %d <<<\n", round, rounds);
-        printf("Player %d goes first.\n", first_player);
+        
     }
 }
 
