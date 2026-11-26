@@ -70,15 +70,25 @@ void Player_vs_AI(void)
 void play_tournament(void)
 {
     int rounds;
+    int board;
+ 
     printf("\n>>> TOURNAMENT MODE <<<\n");
 
     rounds = read_int_in_range("How many rounds? (1-10): ", 1, 10);
     if (rounds == -1)              //back to menu
         return;
 
+    board = BoardSelection();
+
     printf("You will play %d rounds...\n", rounds);
 
     for(int round=1;round<=rounds;round++)
+     {
+      if (board ==1)
+       game3x3(0,DIFFICULTY_EASY);
+      else
+       game4x4(0,DIFFICULTY_EASY);
+     }
     {
         int first_player;
 
