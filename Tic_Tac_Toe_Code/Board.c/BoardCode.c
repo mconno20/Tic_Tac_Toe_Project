@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "BoardCodeHeader.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -44,7 +45,7 @@ void board4x4()
 //board selection function
 int BoardSelection() {
     int x = 0;
-    int choice;
+    int choice = 0;
     while(choice != 1 && choice != 2) {
         printf("Select board size:\n");
         printf("1. 3x3\n");
@@ -62,6 +63,7 @@ int BoardSelection() {
             printf("\nInvalid choice. Please select 1 or 2.\n");
         }
     }
+    return choice;
 }
 
 int invalidEntry3x3(int number, int count) {
@@ -145,8 +147,16 @@ int winCheck4x4(){
     
 }
 
-void game3x3(){
-    int player = 1, i = -1; 
+void reset_boards(void){
+    for(int k = 0; k < 9; k++)
+        three[k] = '1' + k;
+    for(int k = 0; k < 16; k++)
+        sprintf(four[k], "%d", k + 1);
+}
+
+void game3x3(int vs_computer, Difficulty level){
+    int player = 1, i = -1;
+    reset_boards(); 
         char m;
 
         do{
@@ -154,15 +164,23 @@ void game3x3(){
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
             char ch;
             int number = 0, count = 0;
-            printf("player %d enter a box: ", player);
-            while((ch = getchar()) != '\n'){
-                number = number * 10 + (ch - '0'); //converts number character to corresponding integer value
-                count++;
+            if(vs_computer && player == 2){
+                number = computer_move(three, 3, 'O', 'X', level) + 1;
+                count = 1;
+                printf("\nComputer chose box: %d", number);
             }
+            else{
+                printf("player %d enter a box: ", player);
+                while((ch = getchar()) != '\n'){
+                    number = number * 10 + (ch - '0'); //converts number character to corresponding integer value
+                    count++;
+                }
 
-            if(number > 0 && number <= 9)
-                printf("\nYou entered box: %d", number);
-            //end of box input loop
+                if(number > 0 && number <= 9)
+                    printf("\nYou entered box: %d", number);
+                //end of box input loop
+                }
+            
             
             //checking for invalid inputs
             int result = invalidEntry3x3(number, count);
@@ -209,7 +227,7 @@ void game3x3(){
             //is game a draw?
             if(i == 0){
                 board3x3();
-                printf("\nGame is a draw");
+                printf("\nGame is a draw\n");
                 break;
             }
 
@@ -232,8 +250,9 @@ void game3x3(){
 
 }
 
-void game4x4(){
+void game4x4(int vs_computer, Difficulty level){
     int player = 1, i = -1;
+    reset_boards();
         char m;
 
         do{
@@ -241,15 +260,25 @@ void game4x4(){
             //this loop requests the box input, it checks the amount of characters entered to prevent turn skipping.
             char ch;
             int number = 0, count = 0;
-            printf("Player %d enter a box: ", player);
-            while((ch = getchar()) != '\n'){
-                number = number * 10 + (ch - '0');
-                count++;
+            if(vs_computer && player == 2){
+                char cells[16];
+                for(int k = 0; k < 16; k++)
+                    cells[k] = four[k][0];
+                number = computer_move(cells, 4, 'O', 'X', level) + 1;
+                count = 1;
+                printf("\nComputer chose box: %d", number);
             }
-            
-            if(number > 0 && number <= 16)
-                printf("\nYou entered box: %d", number);
-            //end of box input loop
+            else{
+                printf("player %d enter a box: ", player);
+                while((ch = getchar()) != '\n'){
+                    number = number * 10 + (ch - '0'); //converts number character to corresponding integer value
+                    count++;
+                }
+
+                if(number > 0 && number <= 9)
+                    printf("\nYou entered box: %d", number);
+                //end of box input loop
+                }
 
             //checking for invalid inputs
             int result = invalidEntry4x4(number, count);
@@ -338,7 +367,7 @@ void game4x4(){
             }
 
             else if(i == 0)
-                printf("\n\nGame is a draw.");
+                printf("\n\nGame is a draw.\n");
 
             //player change
             if(player == 1){
