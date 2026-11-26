@@ -36,10 +36,17 @@ void play_tournament(void)
     if (rounds == -1)              //back to menu
         return;
 
+    board = BoardSelection();
+
     printf("You will play %d rounds...\n", rounds);
 
     for(int round=1;round<=rounds;round++)
     {
+        if (board == 1)
+         game3x3(0, DIFFICULTY_EASY);
+     else
+         game4x4(0, DIFFICULTY_EASY);
+        
         int first_player;
 
         //odd=P1 starts >> even=P2 starts
