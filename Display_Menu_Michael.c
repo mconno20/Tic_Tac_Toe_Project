@@ -74,7 +74,7 @@ void play_tournament(void)
     printf("\n>>> TOURNAMENT MODE <<<\n");
 
     rounds = read_int_in_range("How many rounds? (1-10): ", 1, 10);
-    if (rounds == -1)              //back to menu
+    if (rounds == -1)              //leave tournament mode
         return;
 
  board = BoardSelection();
