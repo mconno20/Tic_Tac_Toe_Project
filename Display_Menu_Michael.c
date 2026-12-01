@@ -50,9 +50,9 @@ int read_int_in_range(const char *prompt, int min, int max)
 void Player_vs_Player(void)
 {
     if (BoardSelection()==1)
-        game3x3(0, DIFFICULTY_EASY);
+        game3x3(0, DIFFICULTY_EASY, 1);
     else
-        game4x4(0, DIFFICULTY_EASY);
+        game4x4(0, DIFFICULTY_EASY,1);
 }
 //player vs ai goes here 
 void Player_vs_AI(void)
@@ -61,9 +61,9 @@ void Player_vs_AI(void)
     if (level == -1)
         return;
     if(BoardSelection() == 1)
-        game3x3(1, (Difficulty)level);
+        game3x3(1, (Difficulty)level,1);
     else
-        game4x4(1, (Difficulty)level);
+        game4x4(1, (Difficulty)level,1);
 }
 //tournament mode here
 void play_tournament(void)
