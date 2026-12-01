@@ -95,9 +95,9 @@ void play_tournament(void)
     
 
       if (board == 1)
-       game3x3(0, DIFFICULTY_EASY, int first_player);
+       game3x3(0, DIFFICULTY_EASY, first_player);
       else
-       game4x4(0, DIFFICULTY_EASY, int first_player);
+       game4x4(0, DIFFICULTY_EASY, first_player);
      
      }
     
