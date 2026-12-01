@@ -10,8 +10,8 @@ int winCheck3x3();
 int invalidEntry4x4(int number, int count);
 int winCheck4x4();
 void reset_boards();
-void game3x3(int vs_computer, Difficulty level);
-void game4x4(int vs_computer, Difficulty level);
+void game3x3(int vs_computer, Difficulty level, int first_player);
+void game4x4(int vs_computer, Difficulty level, int first_player);
 
 #endif
 

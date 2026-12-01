@@ -140,22 +140,26 @@ int winCheck4x4(){
             && four[5][0] != '6' && four[6][0] != '7' && four[7][0] != '8' && four[8][0] != '9' && four[9][0] != '1'
             && four[10][0] != '1' && four[11][0] != '1' && four[12][0] != '1' && four[13][0] != '1' && four[14][0] != '1'
             && four[15][0] != '1'){
-        return 0;    
+            return 0;    
         }
     else
         return -1;
     
 }
 
-void reset_boards(void){
-    for(int k = 0; k < 9; k++)
+void reset_boards(){
+    for(int k = 0; k < 9; k++){//sets 3x3 and 4x4 elements from 1-9 back to original box numbers
         three[k] = '1' + k;
-    for(int k = 0; k < 16; k++)
-        sprintf(four[k], "%d", k + 1);
+        four[k][0] = '1' + k;
+    }   
+    for(int k = 9; k < 16; k++)//sets 4x4 first index elements from 10-16 back to original box numbers
+        four[k][0] = '1';
+    for (int i = 0; i < 7; i++)//sets 4x4 second index elements from 10-16 back to original box numbers
+        four[i+9][1] = '0' + i;
 }
 
-void game3x3(int vs_computer, Difficulty level){
-    int player = 1, i = -1;
+void game3x3(int vs_computer, Difficulty level, int first_player){
+    int player = first_player, i = -1;
     reset_boards(); 
         char m;
 
@@ -250,8 +254,8 @@ void game3x3(int vs_computer, Difficulty level){
 
 }
 
-void game4x4(int vs_computer, Difficulty level){
-    int player = 1, i = -1;
+void game4x4(int vs_computer, Difficulty level, int first_player){
+    int player = first_player, i = -1;
     reset_boards();
         char m;
 
@@ -366,9 +370,10 @@ void game4x4(int vs_computer, Difficulty level){
                 break;
             }
 
-            else if(i == 0)
+            else if(i == 0){
+                board4x4();
                 printf("\n\nGame is a draw.\n");
-
+            }
             //player change
             if(player == 1){
                 player = 2;
