@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "BoardCodeHeader.h"
 #include "computer.h"
  
@@ -93,7 +92,7 @@ void play_tournament(void)
 
       printf("\n>>> Round %d of %d <<<\n", round, rounds);
       printf("Player %d goes first.\n", first_player);
-     Player_vs_Player();
+    
 
       if (board == 1)
        game3x3(0, DIFFICULTY_EASY);
