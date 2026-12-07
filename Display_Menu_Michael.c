@@ -77,7 +77,7 @@ void play_tournament(void)
     if (rounds == -1)              //leave tournament mode
         return;
 
- board = BoardSelection();
+    board = BoardSelection();
 
 
     for(int round=1;round<=rounds;round++)
