@@ -176,6 +176,9 @@ static int minimax(char board[], int size, char computer, char human, int comput
         return 0; // draw
     best = computer_turn ? -2 : 2;
 
+    // Big O: this loop checks all n = size*size squares, so one call is O(n).
+    // But every empty square calls minimax again, so the total work is about O(b^depth)
+    // (b = number of empty squares): exponential. That is why depth is limited on 4x4.
     for (i = 0; i < size * size; i++)
     {
         if (is_empty(board[i], computer, human))
@@ -183,11 +186,11 @@ static int minimax(char board[], int size, char computer, char human, int comput
             saved = board[i];
             board[i] = computer_turn ? computer : human;
 
-            score = minimax(board, size, computer, human, !computer_turn, depth - 1);
+            score = minimax(board, size, computer, human, !computer_turn, depth - 1);   //call minimax recursively, with the other player moving next, and one less depth to look ahead.
 
             board[i] = saved; // undo the move
 
-            if (computer_turn)
+            if (computer_turn)  // computer is trying to maximize the score
             {
                 if (score > best)
                     best = score;
